@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutant's Guild</title>
+  <link rel="stylesheet" href="../CSS/Home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="../Images/Home/logo.png" alt="">
+    <span>MUTANT'S GUILD</span>
+  </div>
+
+
+  <div class="hamburger" id="hamburger">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+  <nav class="nav-menu">
+    <a href="#" class="active">HOME</a>
+    <a href="Blog.html">BLOG</a>
+    <a href="Cources.html">COURSES</a>
+    <a href="About.html">ABOUT US</a>
+    <a href="Contact.html">CONTACT</a>
+    <div class="Login">
+    <a href="#">LOGOUT</a>
+    <a href="Login.html">LOGIN</a>
+    </div> 
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="../Images/Home/bg.png" class="hero-img" alt="">
+
+  <button class="cta">GET STARTED</button>
+</section>
+
+<section class="cards">
+  <div class="card black"><img src="../Images/Home/Card1.jpeg"><span>01</span></div>
+  <div class="card white"><img src="../Images/Home/Card2.jpeg"><span>02</span></div>
+  <div class="card blue"><img src="../Images/Home/Card3.jpg"><span>03</span></div>
+  <div class="card red"><img src="../Images/Home/Card4.jpeg"><span>04</span></div>
+  <div class="card blue"><img src="../Images/Home/Card5.jpg"><span>05</span></div>
+</section>
+
+<section class="about">
+  <div class="about-left">
+    <h2>ABOUT US</h2>
+    <p>
+      Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+      Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
+      when an unknown printer took a galley of type and scrambled it to make a type specimen
+    </p>
+
+    <button class="home-btn">&lt; HOME &gt;</button>
+  </div>
+
+  <div class="Rightabt">
+  <div class="about-right">
+    <div class="redbox"></div>
+    <img src="../Images/Home/About.png" alt="">
+  </div>
+  </div>
+</section>
+
+<footer>
+  <p>Email: signup@mutantguild.com</p>
+  <div>
+  <p>JOIN MUTANT GUILD</p>
+  <p>© 2026 Mutant Guild. All Rights Reserved.</p>
+  </div>
+  <div class="links">
+    <img src="../Images/Home/Insta.png" alt="" height="33px">
+    <img src="../Images/Home/YT.png" alt="" height="40px">
+    <img src="../Images/Home/DC.png" alt="" height="40px">
+  </div>
+</footer>
+
+</body>
+</html>
+
+<script>
+  const ham = document.getElementById("hamburger");
+  const nav = document.querySelector(".nav-menu");
+
+  ham.onclick = () => {
+    nav.classList.toggle("active");
+    ham.classList.toggle("active");
+  };
+
+  const loginLink = document.querySelector(".Login a:last-child");
+  const logoutLink = document.querySelector(".Login a:first-child");
+
+  const isLoggedIn = localStorage.getItem("user");
+
+  if (isLoggedIn) {
+    loginLink.style.display = "none";
+    logoutLink.style.display = "inline";
+  } else {
+    loginLink.style.display = "inline";
+    logoutLink.style.display = "none";
+  }
+
+  logoutLink.addEventListener("click", () => {
+    localStorage.removeItem("user");
+    location.reload();
+  });
+</script>
+
