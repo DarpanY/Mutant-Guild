@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel</title>
+
+<style>
+body{
+  background:black;
+  color:white;
+  font-family:sans-serif;
+}
+.card{
+  border:1px solid red;
+  margin:10px;
+  padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<script>
+// 🔐 ADMIN PROTECTION
+const role = localStorage.getItem("role");
+
+if(role !== "admin"){
+  alert("Access Denied ❌");
+  window.location.href = "Login.html";
+}
+</script>
+
+<h1>Admin Panel 📩</h1>
+
+<div id="messages"></div>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+
+// LOAD MESSAGES
+async function loadMessages(){
+  const res = await fetch("http://localhost:5000/messages", {
+    headers: { role: "admin" }
+  });
+
+  const data = await res.json();
+  const box = document.getElementById("messages");
+
+  box.innerHTML = "";
+
+  data.forEach(msg=>{
+    const div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+      <h3>${msg.firstName} ${msg.lastName}</h3>
+      <p>${msg.email}</p>
+      <p>${msg.message}</p>
+      <button onclick="deleteMsg('${msg._id}')">Delete</button>
+    `;
+
+    box.appendChild(div);
+  });
+}
+
+// DELETE
+async function deleteMsg(id){
+  await fetch(`http://localhost:5000/messages/${id}`, {
+    method:"DELETE"
+  });
+  loadMessages();
+}
+
+// LOGOUT
+function logout(){
+  localStorage.clear();
+  window.location.href = "Login.html";
+}
+
+loadMessages();
+
+</script>
+
+</body>
+</html>

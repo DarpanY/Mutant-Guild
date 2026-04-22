@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mutant's Guild</title>
+
+  <!-- Kdam Thmor Pro -->
+  <link href="https://fonts.googleapis.com/css2?family=Kdam+Thmor+Pro&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/CSS/Blog.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">
+    <img src="/Images/Blog/logo.png" alt="">
+    <span>MUTANT'S GUILD</span>
+  </div>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-menu">
+    <a href="Home.html">HOME</a>
+    <a href="Blog.html" class="active">BLOG</a>
+    <a href="Cources.html">COURSES</a>
+    <a href="About.html">ABOUT US</a>
+    <a href="Contact.html">CONTACT</a>
+    <div class="Login">
+    <a href="#">LOGOUT</a>
+    <a href="Login.html">LOGIN</a>
+    </div>
+  </nav>
+</header>
+
+<!-- MAIN CARD -->
+<section class="main-card">
+  <div class="main-left">
+    <h1>IGRIS</h1>
+    <p>
+      Igris is a powerful, loyal, knight-grade Shadow Soldier from the popular web novel/manhwa/anime Solo Leveling, known as the "Blood-Red Commander" who becomes the first named shadow under protagonist Sung Jinwoo.
+    </p>
+    <p>
+      Origin: He was a legendary knight in life, later serving the original Shadow Monarch, Ashborn.
+    </p>
+  </div>
+
+  <div class="main-right">
+    <img src="/Images/Blog/hero.png" alt="Igris">
+  </div>
+</section>
+
+<!-- GRID -->
+<section class="grid">
+  <div class="grid-card">
+    <img src="/Images/Blog/Hacked.jpg" alt="">
+    <h2>HACKED</h2>
+    <p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+  </div>
+
+  <div class="grid-card">
+    <img src="/Images/Blog/GokuOS.jpg" alt="">
+    <h2>GOKU-05</h2>
+    <p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+  </div>
+
+  <div class="grid-card">
+    <img src="/Images/Blog/Shadow.jpeg" alt="">
+    <h2>SHADOW</h2>
+    <p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+  </div>
+
+  <div class="grid-card">
+    <img src="/Images/Blog/Monarch.jpg" alt="">
+    <h2>MONARCH</h2>
+    <p>Lorem Ipsum is simply dummy text of the printing industry.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Email: signup@mutantguild.com</p>
+  <div>
+    <p>JOIN MUTANT GUILD</p>
+    <p>© 2026 Mutant Guild. All Rights Reserved.</p>
+  </div>
+  <div class="links">
+    <img src="/Images/Home/Insta.png" height="33">
+    <img src="/Images/Home/YT.png" height="40">
+    <img src="/Images/Home/DC.png" height="40">
+  </div>
+</footer>
+
+<script>
+  const ham = document.getElementById("hamburger");
+  const nav = document.querySelector(".nav-menu");
+
+  ham.onclick = () => {
+    nav.classList.toggle("active");
+    ham.classList.toggle("active");
+  };
+
+  const loginLink = document.querySelector(".Login a:last-child");
+  const logoutLink = document.querySelector(".Login a:first-child");
+
+  const isLoggedIn = localStorage.getItem("user");
+
+  if (isLoggedIn) {
+    loginLink.style.display = "none";
+    logoutLink.style.display = "inline";
+  } else {
+    loginLink.style.display = "inline";
+    logoutLink.style.display = "none";
+  }
+
+  logoutLink.addEventListener("click", () => {
+    localStorage.removeItem("user");
+    location.reload();
+  });
+</script>
+
+</body>
+</html>
